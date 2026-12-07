@@ -98,7 +98,7 @@ namespace anokhin
   {
     long long r = 0;
     long long c = 0;
-    if (!(input >> r >> c)  r < 0  c < 0)
+    if (!(input >> r >> c) || r < 0 || c < 0)
     {
       return false;
     }
