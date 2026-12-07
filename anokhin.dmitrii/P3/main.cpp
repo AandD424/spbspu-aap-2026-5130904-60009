@@ -3,7 +3,6 @@
 #include <fstream>
 #include <iostream>
 #include <new>
-
 namespace anokhin
 {
   const std::size_t maxFixedSize = 10000;
