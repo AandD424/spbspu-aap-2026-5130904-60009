@@ -14,7 +14,7 @@ namespace anokhin
   const int exitArgsError = 1;
   const int exitDataError = 2;
 
-  bool diagonalHasZero(const int * data, std::size_t rows, std::size_t cols,
+  bool diagonalHasZero(const int *data, std::size_t rows, std::size_t cols,
       std::size_t i, std::size_t j)
   {
     while (i < rows && j < cols)
@@ -29,7 +29,7 @@ namespace anokhin
     return false;
   }
 
-  std::size_t countNonZeroDiagonals(const int * data, std::size_t rows, std::size_t cols)
+  std::size_t countNonZeroDiagonals(const int *data, std::size_t rows, std::size_t cols)
   {
     if (rows == 0 || cols == 0)
     {
@@ -57,7 +57,7 @@ namespace anokhin
     return count;
   }
 
-  void spiralIncrease(int * data, std::size_t rows, std::size_t cols)
+  void spiralIncrease(int *data, std::size_t rows, std::size_t cols)
   {
     std::size_t top = 0;
     std::size_t bottom = rows;
@@ -95,7 +95,7 @@ namespace anokhin
     }
   }
 
-  bool readSize(std::istream & input, std::size_t & rows, std::size_t & cols)
+  bool readSize(std::istream &input, std::size_t &rows, std::size_t &cols)
   {
     long long r = 0;
     long long c = 0;
@@ -108,7 +108,7 @@ namespace anokhin
     return rows == 0 || cols <= SIZE_MAX / rows;
   }
 
-  bool readElements(std::istream & input, int * data, std::size_t size)
+  bool readElements(std::istream &input, int *data, std::size_t size)
   {
     for (std::size_t i = 0; i < size; ++i)
     {
@@ -121,7 +121,7 @@ namespace anokhin
     return !(input >> extra);
   }
 
-  bool writeMatrix(std::ostream & output, const int * data, std::size_t rows, std::size_t cols)
+  bool writeMatrix(std::ostream &output, const int *data, std::size_t rows, std::size_t cols)
   {
     output << rows << ' ' << cols;
     for (std::size_t i = 0; i < rows * cols; ++i)
@@ -132,7 +132,7 @@ namespace anokhin
     return output.good();
   }
 
-  int processMatrix(std::istream & input, std::ostream & output, int * data,
+  int processMatrix(std::istream &input, std::ostream &output, int *data,
       std::size_t rows, std::size_t cols)
   {
     if (!readElements(input, data, rows * cols))
@@ -150,7 +150,7 @@ namespace anokhin
     return exitSuccess;
   }
 
-  int run(std::istream & input, std::ostream & output, bool dynamic)
+  int run(std::istream &input, std::ostream &output, bool dynamic)
   {
     std::size_t rows = 0;
     std::size_t cols = 0;
@@ -170,7 +170,7 @@ namespace anokhin
       int buffer[maxFixedSize] = {};
       return processMatrix(input, output, buffer, rows, cols);
     }
-    int * buffer = nullptr;
+    int *buffer = nullptr;
     try
     {
       buffer = new int[size]();
@@ -186,14 +186,14 @@ namespace anokhin
   }
 }
 
-int main(int argc, char ** argv)
+int main(int argc, char **argv)
 {
   if (argc != anokhin::expectedArgc)
   {
     std::cerr << "Usage: ./lab num input output\n";
     return anokhin::exitArgsError;
   }
-  const char * const mode = argv[1];
+  const char *const mode = argv[1];
   if (mode[0] == '\0' || mode[1] != '\0'
       || (mode[0] != anokhin::fixedMode && mode[0] != anokhin::dynamicMode))
   {
