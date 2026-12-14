@@ -4,7 +4,7 @@
 #include <iostream>
 #include <new>
 
-namespace anokhin 
+namespace anokhin
 {
 const std::size_t maxFixedSize = 10000;
 const int expectedArgc = 4;
