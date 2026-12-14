@@ -14,8 +14,7 @@ namespace anokhin
   const int exitArgsError = 1;
   const int exitDataError = 2;
 
-  bool diagonalHasZero(const int *data, std::size_t rows, std::size_t cols,
-      std::size_t i, std::size_t j)
+  bool diagonalHasZero(const int *data, std::size_t rows, std::size_t cols, std::size_t i, std::size_t j)
   {
     while (i < rows && j < cols)
     {
@@ -132,8 +131,7 @@ namespace anokhin
     return output.good();
   }
 
-  int processMatrix(std::istream &input, std::ostream &output, int *data,
-      std::size_t rows, std::size_t cols)
+  int processMatrix(std::istream &input, std::ostream &output, int *data, std::size_t rows, std::size_t cols)
   {
     if (!readElements(input, data, rows * cols))
     {
@@ -194,8 +192,7 @@ int main(int argc, char **argv)
     return anokhin::exitArgsError;
   }
   const char *const mode = argv[1];
-  if (mode[0] == '\0' || mode[1] != '\0'
-      || (mode[0] != anokhin::fixedMode && mode[0] != anokhin::dynamicMode))
+  if (mode[0] == '\0' || mode[1] != '\0' || (mode[0] != anokhin::fixedMode && mode[0] != anokhin::dynamicMode))
   {
     std::cerr << "Error: first parameter must be 1 or 2\n";
     return anokhin::exitArgsError;
